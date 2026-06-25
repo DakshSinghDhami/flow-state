@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Flow State — Pomodoro & Forest</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 4C12 4 6 10 6 18c0 5 4 9 10 10V4z' fill='%2355efc4'/></svg>" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="container">
+      <header>
+        <h1>Flow State</h1>
+        <p class="subtitle">Grow your forest, one session at a time</p>
+      </header>
+
+      <div class="main-grid">
+        <div class="forest-panel">
+          <canvas id="forest-canvas"></canvas>
+          <div class="tree-count" id="tree-count">0 trees</div>
+        </div>
+
+        <div class="timer-panel">
+          <div class="mode-indicator" id="mode-indicator">FOCUS</div>
+          <div class="timer-display" id="timer-display">25:00</div>
+          <div class="progress-ring">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/>
+              <circle id="progress-circle" cx="60" cy="60" r="52" fill="none" stroke="#55efc4" stroke-width="4"
+                stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90, 60, 60)"/>
+            </svg>
+          </div>
+          <div class="controls">
+            <button id="start-btn" class="btn primary">Start Focus</button>
+            <button id="skip-btn" class="btn secondary">Skip</button>
+          </div>
+          <div class="session-info">
+            <span>Today: <strong id="today-count">0</strong> sessions</span>
+            <span>Streak: <strong id="streak-count">0</strong> days</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sound-controls">
+        <button id="tick-toggle" class="sound-btn">🔇 Tick</button>
+        <button id="nature-toggle" class="sound-btn">🔇 Nature</button>
+      </div>
+
+      <footer>
+        <div class="quality-badge" id="quality-badge">HD</div>
+        <div class="fps-display" id="fps-display">-- FPS</div>
+      </footer>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
